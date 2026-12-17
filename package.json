@@ -1,0 +1,82 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "translate-lite",
+  "title": "Translate Lite",
+  "description": "选中即译、输入翻译、截图 OCR。三个免费接口自动兜底，不需要任何 API key。",
+  "icon": "icon.png",
+  "author": "isfeng",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "translate",
+      "title": "Translate",
+      "subtitle": "Translate Lite",
+      "description": "翻译选中的文字，或直接输入要翻译的内容。",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "queryText",
+          "placeholder": "要翻译的文字",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ocr",
+      "title": "OCR Translate",
+      "icon": "icon.png",
+      "subtitle": "Translate Lite",
+      "description": "框选屏幕区域，识别文字后翻译。",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "engine",
+      "title": "优先接口",
+      "description": "三个接口始终同时翻译。选了具体接口就等它的结果排在最上面，其他接口的结果作为备选列在下方。",
+      "type": "dropdown",
+      "required": false,
+      "default": "auto",
+      "data": [
+        {
+          "title": "自动（谁快谁排第一）",
+          "value": "auto"
+        },
+        {
+          "title": "Google（质量最好，较慢）",
+          "value": "google"
+        },
+        {
+          "title": "Bing（较快，质量不错）",
+          "value": "bing"
+        },
+        {
+          "title": "有道（最快，质量一般）",
+          "value": "youdao"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.6.1",
+    "@raycast/utils": "^2.3.2",
+    "ofetch": "^1.5.1",
+    "undici": "^7.16.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "22.13.10",
+    "@types/react": "19.2.14",
+    "eslint": "^10.8.0",
+    "prettier": "^3.9.6",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix"
+  }
+}
